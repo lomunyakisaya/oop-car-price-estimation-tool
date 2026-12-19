@@ -6,7 +6,7 @@ formula for learning purposes; it is not a live market valuation.
 
 ## Requirements
 
-- Python 3.10 or newer
+- Python 3.10
 - Flask
 
 ## Run
@@ -17,8 +17,9 @@ Open a terminal in this project folder and run:
 python -m pip install -r requirements.txt
 python main.py
 ```
+This installs all dependencies required by the project, and runs the project using our main python file.
 
-Open `http://127.0.0.1:5000` in a browser. The form accepts make, model, year,
+Open `http://127.0.0.1:8000` in a browser which is our the default port our project listens on. The form accepts make, model, year,
 mileage in kilometres, engine capacity in cc, original price, and condition.
 Values are checked before the estimate is calculated. Engine capacity and
 make/model are recorded for context; the generic formula uses age, mileage,
@@ -42,11 +43,5 @@ condition, and original price.
 - `storage.py` saves each estimate in JSON and CSV format beside the source
   files (`estimates.json` and `estimates.csv`).
 - `cars.json` contains example vehicle data.
-- `test.py` contains the unit tests.
 
-Run the tests with:
-
-```text
-python -m unittest test.py
-```
 "# oop-car-price-estimation-tool" 
