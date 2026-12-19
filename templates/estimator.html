@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoValue | Vehicle Price Estimator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1220;
+            color: #f1f5f9;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .brand span,
+        h1 span {
+            color: #00b4ff;
+        }
+
+        .nav-tag,
+        .hero p,
+        footer {
+            color: #94a3b8;
+        }
+
+        .hero {
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .estimator-card {
+            background: #172337;
+            border: 1px solid #304158;
+            padding: 25px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-size: 18px;
+        }
+
+        .step {
+            color: #00b4ff;
+            font-size: 12px;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        label {
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            background: #202f45;
+            color: white;
+            border: 1px solid #304158;
+            font-size: 14px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: 1px solid #00b4ff;
+            border-color: #00b4ff;
+        }
+
+        .full-width,
+        button {
+            grid-column: 1 / -1;
+        }
+
+        button {
+            padding: 13px;
+            background: #00b4ff;
+            color: #0b1220;
+            border: none;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0095d5;
+        }
+
+        .result {
+            background: #12352f;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-left: 3px solid #00c58e;
+        }
+
+        .result-label {
+            color: #00c58e;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .result h2 {
+            color: #00c58e;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .result p {
+            color: #cbd5e1;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .message {
+            background: #3b2025;
+            color: #ff8585;
+            padding: 12px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .estimator-card {
+                padding: 18px;
+            }
+
+            form {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width,
+            button {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <nav class="navbar">
+        <div class="brand">AUTO<span>VALUE.</span></div>
+        <div class="nav-tag">VEHICLE ANALYTICS</div>
+    </nav>
+
+    <header class="hero">
+        <h1>Know what your car<br>is <span>really worth.</span></h1>
+        <p>
+            Estimate the resale value of a used vehicle
+            using its specifications, mileage, age and condition.
+        </p>
+    </header>
+
+    <main class="estimator-card">
+
+        <div class="section-heading">
+            <h2>Vehicle Information</h2>
+            <span class="step">01 / DETAILS</span>
+        </div>
+
+        {% if error %}
+            <p class="message" role="alert">{{ error }}</p>
+        {% endif %}
+
+        {% if result is not none %}
+            <section class="result" aria-live="polite">
+                <div class="result-label">ESTIMATED RESALE VALUE</div>
+
+                <h2>KES {{ "{:,.2f}".format(result) }}</h2>
+
+                <p>
+                    {{ vehicle.make }} {{ vehicle.model }}
+                    · {{ vehicle.year }}
+                    · {{ vehicle.mileage }} km
+                    · {{ vehicle.condition|title }} condition
+                </p>
+            </section>
+        {% endif %}
+
+        <form method="post">
+
+            <div class="field">
+                <label for="make">Vehicle Make</label>
+                <input id="make" name="make" type="text"
+                    placeholder="e.g. Toyota" maxlength="50"
+                    required value="{{ form.get('make', '') }}">
+            </div>
+
+            <div class="field">
+                <label for="model">Vehicle Model</label>
+                <input id="model" name="model" type="text"
+                    placeholder="e.g. Premio" maxlength="50"
+                    required value="{{ form.get('model', '') }}">
+            </div>
+
+            <div class="field">
+                <label for="year">Manufacturing Year</label>
+                <input id="year" name="year" type="number"
+                    placeholder="e.g. 2018" min="1950"
+                    required value="{{ form.get('year', '') }}">
+            </div>
+
+            <div class="field">
+                <label for="mileage">Mileage (Kilometres)</label>
+                <input id="mileage" name="mileage" type="number"
+                    placeholder="e.g. 85000" min="0"
+                    required value="{{ form.get('mileage', '') }}">
+            </div>
+
+            <div class="field">
+                <label for="engine_capacity">Engine Capacity (CC)</label>
+                <input id="engine_capacity" name="engine_capacity"
+                    type="number" placeholder="e.g. 1800" min="50"
+                    required value="{{ form.get('engine_capacity', '') }}">
+            </div>
+
+            <div class="field">
+                <label for="initial_price">Original Purchase Price (KES)</label>
+                <input id="initial_price" name="initial_price"
+                    type="number" placeholder="e.g. 2500000" min="1"
+                    required value="{{ form.get('initial_price', '') }}">
+            </div>
+
+            <div class="field full-width">
+                <label for="condition">Current Vehicle Condition</label>
+                <select name="condition" id="condition" required>
+                    {% for option in ("excellent", "good", "fair", "poor") %}
+                        <option value="{{ option }}"
+                            {% if form.get('condition', 'good') == option %}selected{% endif %}>
+                            {{ option|title }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit">
+                Calculate Estimated Value
+            </button>
+
+        </form>
+
+    </main>
+
+    <footer>
+        AUTO VALUE © 2026
+        <p>Estimates are indicative and not guaranteed market prices.</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

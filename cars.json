@@ -1,0 +1,20 @@
+{
+    "cars": [
+        {
+            "make": "Toyota",
+            "model": "Camry",
+            "year": 2020,
+            "mileage": 15000,
+            "initialPrice": 25000,
+            "condition": "good"
+        },
+        {
+            "make": "Honda",
+            "model": "Civic",
+            "year": 2018,
+            "mileage": 30000,
+            "initialPrice": 20000,
+            "condition": "better"
+        }
+    ]
+}
