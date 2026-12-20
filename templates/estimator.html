@@ -14,8 +14,8 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #0b1220;
-            color: #f1f5f9;
+            background: #aa0d76;
+            color: white;
             padding: 30px 15px;
         }
 
@@ -61,9 +61,10 @@
         }
 
         .estimator-card {
-            background: #172337;
+            background: #35079e;
             border: 1px solid #304158;
             padding: 25px;
+            border-radius: 25px;
         }
 
         .section-heading {
@@ -105,7 +106,9 @@
             background: #202f45;
             color: white;
             border: 1px solid #304158;
-            font-size: 14px;
+            font-size: 18px;
+            border-radius: 15px;
+
         }
 
         input:focus,
@@ -121,16 +124,18 @@
 
         button {
             padding: 13px;
-            background: #00b4ff;
+            background: #c4b2b2;
             color: #0b1220;
             border: none;
             font-size: 14px;
             font-weight: bold;
+            border-radius: 15px;
             cursor: pointer;
+            background: red;
         }
 
         button:hover {
-            background: #0095d5;
+            background: #f61111;
         }
 
         .result {
@@ -191,6 +196,18 @@
                 grid-column: auto;
             }
         }
+        #message {
+            background: #3b2025;
+            color: #ff8585;
+            padding: 12px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+        .result-details {
+            color: #830c0e;
+            font-size: 13px;
+            line-height: 1.6;
+        }
     </style>
 </head>
 
@@ -228,12 +245,12 @@
 
                 <h2>KES {{ "{:,.2f}".format(result) }}</h2>
 
-                <p>
+                <span class="result-details"><p>
                     {{ vehicle.make }} {{ vehicle.model }}
                     · {{ vehicle.year }}
                     · {{ vehicle.mileage }} km
                     · {{ vehicle.condition|title }} condition
-                </p>
+                </p></span>
             </section>
         {% endif %}
 
