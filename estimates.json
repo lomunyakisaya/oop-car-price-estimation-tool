@@ -922,5 +922,16 @@
     "initial_price": 3000000,
     "estimated_price": 1175936.32,
     "created_at": "2026-12-19T14:59:09+00:00"
+  },
+  {
+    "make": "Toyata",
+    "model": "45y6",
+    "condition": "good",
+    "year": 2020,
+    "mileage": 2300,
+    "engine_capacity": 1187,
+    "initial_price": 2000000,
+    "estimated_price": 921925.0,
+    "created_at": "2026-12-19T16:25:02+00:00"
   }
 ]

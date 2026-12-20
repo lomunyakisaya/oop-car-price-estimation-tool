@@ -83,3 +83,4 @@ created_at,make,model,year,mileage,engine_capacity,initial_price,condition,estim
 2026-12-14T09:10:01+00:00,Toyata,Hilux,2025,5,900,4000000,excellent,3659220.25
 2026-12-14T09:10:12+00:00,Toyata,Hilux,2025,4,900,4000013,excellent,3659238.09
 2026-12-19T14:59:09+00:00,Toyata,Hilux,2020,788,1600,3000000,fair,1175936.32
+2026-12-19T16:25:02+00:00,Toyata,45y6,2020,2300,1187,2000000,good,921925.0
