@@ -3,8 +3,8 @@ import json
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent
-JSON_HISTORY = PROJECT_DIR / "estimates.json"
-CSV_HISTORY = PROJECT_DIR / "estimates.csv"
+JSON_HISTORY = PROJECT_DIR / "recents/estimates.json"
+CSV_HISTORY = PROJECT_DIR / "recents/estimates.csv"
 CSV_FIELDS = [
     "created_at",
     "make",

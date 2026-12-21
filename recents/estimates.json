@@ -1,0 +1,35 @@
+[
+  {
+    "make": "Toyata",
+    "model": "Hilux",
+    "condition": "excellent",
+    "year": 1991,
+    "mileage": 4000,
+    "engine_capacity": 1589,
+    "initial_price": 2,
+    "estimated_price": 0.43,
+    "created_at": "2026-12-20T13:35:25+00:00"
+  },
+  {
+    "make": "Toyata",
+    "model": "Hilux",
+    "condition": "excellent",
+    "year": 1991,
+    "mileage": 4000,
+    "engine_capacity": 1589,
+    "initial_price": 2,
+    "estimated_price": 0.43,
+    "created_at": "2026-12-20T13:35:30+00:00"
+  },
+  {
+    "make": "Toyata",
+    "model": "Hilux",
+    "condition": "excellent",
+    "year": 1991,
+    "mileage": 4000,
+    "engine_capacity": 1589,
+    "initial_price": 2,
+    "estimated_price": 0.43,
+    "created_at": "2026-12-20T13:36:27+00:00"
+  }
+]

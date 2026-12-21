@@ -27,7 +27,7 @@ def home():
         except InputValidationError as exc:
             error = str(exc)
         except StorageError as exc:
-            error = f"Estimate calculated, but could not be saved: {exc}"
+            error = f"Estimate calculated, but has never been saved: {exc}"
 
     return render_template("estimator.html", form=form, error=error, result=result, vehicle=vehicle)
 if __name__ == "__main__":

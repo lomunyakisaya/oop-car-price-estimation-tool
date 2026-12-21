@@ -11,9 +11,9 @@ def validate_vehicle(form):
     condition = form.get("condition", "").strip().lower()
 
     if not make or len(make) > 50:
-        raise InputValidationError("Make is required and must be 50 characters or fewer.")
+        raise InputValidationError("The field make is required and must be 50 characters or fewer.")
     if not model or len(model) > 50:
-        raise InputValidationError("Model is required and must be 50 characters or fewer.")
+        raise InputValidationError("The field model is required and must be 50 characters or fewer.")
 
     numeric_fields = {
         "year": ("Year", 1950, date.today().year + 1),
@@ -36,7 +36,7 @@ def validate_vehicle(form):
 
     valid_conditions = {"excellent", "good", "fair", "poor"}
     if condition not in valid_conditions:
-        raise InputValidationError("Choose a condition: excellent, good, fair, or poor.")
+        raise InputValidationError("Condition can only be: Excellent, Good, Fair, or Poor. Please use our default choises.")
 
     return {
         "make": make,
